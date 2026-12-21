@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRM Kollel Supermarket · Brooklyn</title>
+<meta name="description" content="KRM Kollel Supermarket at 1325 39th St, Brooklyn. Lowest prices anywhere. Hours, weekly sales, and our story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0e1a3a;
+    --navy-deep: #08112a;
+    --blue: #1f3f9e;
+    --indigo: #4a5bd4;
+    --gold: #e0b34a;
+    --gold-dark: #c99a2e;
+    --paper: #f5f1e6;
+    --ink: #e9ecf8;
+    --muted: #aab3d6;
+    --line: rgba(255,255,255,.14);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--sans);
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(8,17,42,.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font: 700 1.15rem var(--serif); }
+  .brand img { width: 40px; height: 40px; object-fit: contain; }
+  nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600;
+    background: var(--gold); color: var(--navy-deep);
+    padding: .8rem 1.4rem; border-radius: 6px; border: 0; cursor: pointer;
+  }
+  .btn:hover { background: var(--gold-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.ghost:hover { background: rgba(255,255,255,.07); }
+
+  /* Hero: the price promise is the memorable element */
+  .hero { padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.5rem, 7vw, 5rem); background:
+      radial-gradient(900px 420px at 85% -10%, rgba(74,91,212,.35), transparent 70%), var(--navy); }
+  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+  .hero h1 {
+    font: 700 clamp(2.6rem, 7vw, 4.8rem)/1.02 var(--serif);
+    letter-spacing: -.02em; margin: 0 0 1.2rem;
+  }
+  .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34ch; margin: 0 0 1.8rem; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .status { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.4rem; color: var(--muted); font-size: .98rem; }
+  .dot { width: .7rem; height: .7rem; border-radius: 50%; background: #777; }
+  .dot.open { background: #4cc98a; }
+  .dot.closed { background: #e0735a; }
+  .badge { justify-self: center; width: min(320px, 70vw); aspect-ratio: 1; display: grid; place-items: center;
+    border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.04); overflow: hidden; }
+  .badge img { width: 88%; height: 88%; object-fit: contain; }
+  .badge span { font: 700 1.5rem var(--serif); text-align: center; padding: 1rem; }
+
+  section { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--serif); letter-spacing: -.01em; margin: 0 0 1rem; }
+  .sub { color: var(--muted); max-width: 52ch; margin: 0 0 2rem; }
+
+  /* Hours + visit */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  table.hours { width: 100%; border-collapse: collapse; }
+  table.hours th, table.hours td { text-align: left; padding: .65rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  table.hours td { text-align: right; }
+  table.hours tr.today th, table.hours tr.today td { color: var(--gold); font-weight: 600; }
+  address { font-style: normal; }
+  address a { color: var(--gold); }
+  .map-link { margin-top: 1.4rem; }
+
+  /* Weekly sales */
+  .flyer { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .flyer-frame { background: var(--paper); color: #222; border-radius: 6px; min-height: 360px; display: grid; place-items: center; padding: 1rem; text-align: center; overflow: hidden; }
+  .flyer-frame img { width: 100%; height: auto; }
+
+  /* Story + blog */
+  .story p { max-width: 62ch; }
+  .posts { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .posts li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .posts a { font: 500 1.25rem var(--serif); text-decoration: none; }
+  .posts a:hover { color: var(--gold); }
+  .posts p { margin: .3rem 0 0; color: var(--muted); }
+
+  /* Instagram */
+  .insta { background: var(--blue); border-radius: 10px; padding: clamp(1.5rem, 4vw, 2.5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+  .insta h2 { margin: 0 0 .3rem; font-size: 1.7rem; }
+  .insta p { margin: 0; color: #d6dcf7; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; background: var(--navy-deep); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+  @media (max-width: 760px) {
+    nav ul { gap: .9rem; font-size: .95rem; }
+    .brand span { display: none; }
+    .hero .wrap, .two, .flyer { grid-template-columns: 1fr; gap: 2rem; }
+    .badge { order: -1; width: 200px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="images/krm-logo.png" alt="" onerror="this.style.display='none'">
+      <span>KRM Kollel Supermarket</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#sales">Weekly sales</a></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="status" id="status" aria-live="polite"><span class="dot"></span><span>Brooklyn, NY</span></div>
+        <h1>Lowest prices anywhere.</h1>
+        <p class="lead">Your neighborhood supermarket on 39th Street. Stop in, or check this week&rsquo;s sales before you come.</p>
+        <div class="actions">
+          <a class="btn" href="#sales">See weekly sales</a>
+          <a class="btn ghost" href="tel:+17184367701">Call (718) 436-7701</a>
+        </div>
+      </div>
+      <div class="badge">
+        <img src="images/krm-logo.png" alt="KRM Supermarket logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'KRM Kollel Supermarket'}))">
+      </div>
+    </div>
+  </div>
+
+  <section id="sales">
+    <div class="wrap flyer">
+      <div>
+        <h2>Weekly sales</h2>
+        <p class="sub">This week&rsquo;s flyer is on the right. Older flyers stay in the archive.</p>
+        <a class="btn ghost" href="flyers/">Browse archived flyers</a>
+      </div>
+      <div class="flyer-frame">
+        <img src="images/this-weeks-flyer.jpg" alt="This week&rsquo;s sales flyer" onerror="this.replaceWith(Object.assign(document.createElement('p'),{textContent:'Upload this week\u2019s flyer to images/this-weeks-flyer.jpg'}))">
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="story">
+    <div class="wrap">
+      <h2>Our story</h2>
+      <p>[Write 2&ndash;3 paragraphs here about how KRM started and who built it.]</p>
+      <p>[Add a paragraph about Moshe Binik and what he means to the store.]</p>
+
+      <ul class="posts">
+        <li>
+          <a href="blog/how-krm-began.html">How KRM began</a>
+          <p>[One-line summary of the post.]</p>
+        </li>
+        <li>
+          <a href="blog/moshe-binik.html">Remembering Moshe Binik</a>
+          <p>[One-line summary of the post.]</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap two">
+      <div>
+        <h2>Hours</h2>
+        <table class="hours" id="hours">
+          <tr data-day="0"><th scope="row">Sunday</th><td>8:30 AM &ndash; 8 PM</td></tr>
+          <tr data-day="1"><th scope="row">Monday</th><td>8 AM &ndash; 8 PM</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td>8 AM &ndash; 8 PM</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>8 AM &ndash; 11 PM</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>7:30 AM &ndash; 12 AM</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>7:30 AM &ndash; 2 PM</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <address>
+          KRM Kollel Supermarket<br>
+          1325 39th St<br>
+          Brooklyn, NY 11218<br><br>
+          <a href="tel:+17184367701">(718) 436-7701</a>
+        </address>
+        <p class="map-link"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=1325+39th+St+Brooklyn+NY+11218" target="_blank" rel="noopener">Get directions</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="insta">
+        <div>
+          <h2>Follow us on Instagram</h2>
+          <p>New arrivals and specials, posted as they happen.</p>
+        </div>
+        <a class="btn" href="https://www.instagram.com/krm_supermarket" target="_blank" rel="noopener">@krm_supermarket</a>
+      </div>
+      <!-- Optional: paste an Instagram or feed-widget embed code here to show recent posts. -->
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> KRM Kollel Supermarket</span>
+    <span>1325 39th St, Brooklyn, NY 11218 &middot; (718) 436-7701</span>
+  </div>
+</footer>
+
+<script>
+  // Hours in minutes after midnight, New York time. Index 0 = Sunday.
+  var HOURS = [
+    [510, 1200], [480, 1200], [480, 1200], [480, 1380],
+    [450, 1440], [450, 840], null
+  ];
+  function nowInNY() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23"
+    }).formatToParts(new Date());
+    var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+    var day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
+    return { day: day, mins: parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10) };
+  }
+  try {
+    var n = nowInNY();
+    var row = document.querySelector('#hours tr[data-day="' + n.day + '"]');
+    if (row) row.classList.add("today");
+    var h = HOURS[n.day];
+    var open = h && n.mins >= h[0] && n.mins < h[1];
+    var s = document.getElementById("status");
+    s.querySelector(".dot").className = "dot " + (open ? "open" : "closed");
+    s.querySelector("span:last-child").textContent = open ? "Open now" : "Closed right now";
+  } catch (e) {}
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
